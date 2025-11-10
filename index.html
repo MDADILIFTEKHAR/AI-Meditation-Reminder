@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💊 Smart Medication Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="/static/ai.js" defer></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen">
+  <div class="max-w-5xl mx-auto p-8">
+    <h1 class="text-4xl font-extrabold text-center text-indigo-700 mb-8">💊 Smart Medication Reminder</h1>
+
+    <!-- Add Medicine Form -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-10">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-700">➕ Add a New Medicine</h2>
+      <form method="post" action="/add" class="grid md:grid-cols-3 gap-4">
+        <input type="text" name="name" placeholder="Medicine Name" class="p-3 rounded-lg border border-indigo-300" required>
+        <input type="time" name="schedule_time" class="p-3 rounded-lg border border-indigo-300" required>
+        <input type="text" name="dose_text" placeholder="Dose Info (e.g. 1 tablet)" class="p-3 rounded-lg border border-indigo-300" required>
+        <button type="submit" class="col-span-3 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl font-bold mt-3 transition">Save Medicine</button>
+      </form>
+    </div>
+
+    <!-- Medicine List -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-10">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-700">📋 Active Medications</h2>
+      {% if meds %}
+        <ul class="space-y-3">
+          {% for med in meds %}
+          <li class="p-4 border border-gray-200 rounded-xl bg-indigo-50 flex justify-between">
+            <div>
+              <p class="font-bold text-indigo-800">{{ med.name }}</p>
+              <p class="text-gray-600 text-sm">Time: {{ med.schedule_time }} | {{ med.dose_text }}</p>
+            </div>
+            <span class="text-xs text-indigo-500 font-semibold">Scheduled</span>
+          </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-gray-400 text-center italic">No medications added yet.</p>
+      {% endif %}
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="bg-white rounded-2xl shadow-lg p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-700">🤖 AI Health Assistant</h2>
+      <div id="chat-box" class="h-64 overflow-y-auto bg-gray-50 rounded-lg p-4 border border-gray-200 mb-4"></div>
+      <div class="flex gap-3">
+        <input id="user-input" type="text" placeholder="Ask about your health..." class="flex-grow border border-indigo-300 rounded-lg p-3">
+        <button onclick="sendMessage()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2 rounded-lg transition">Send</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
